@@ -7,7 +7,6 @@
 @desc: 
 
 """
-import traceagent
 from traceagent import TraceAgent
 from models import BaseConfig
 from utils import wrap_trace_handler
@@ -15,11 +14,13 @@ from models.model_config import InvokeConfig
 from agents import AgentTest
 from langchain.messages import HumanMessage
 from models import Context
+from configs import traceagent_config
 
+server_url = traceagent_config["url"]
 
 invoke_config = InvokeConfig(
     callbacks=[
-        wrap_trace_handler(TraceAgent(server_url="http://172.17.0.1:6832").callback()),
+        wrap_trace_handler(TraceAgent(server_url=server_url).callback()),
     ],
 )
 config = BaseConfig(debug=True, invoke_config=invoke_config)

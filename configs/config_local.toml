@@ -1,0 +1,43 @@
+[debug]
+debug = true
+
+[mysql]
+user_name = "root"
+password = "123456"
+host = "172.17.0.1"
+port = 3306
+database = "test"
+
+
+[redis]
+user_name = "root"
+password = "123456"
+host = "172.17.0.1"
+port = 6379
+database = "0"
+
+
+[postgres]
+user_name = "root"
+password = "123456"
+host = "172.17.0.1"
+port = 5432
+database = "test"
+
+
+[model_local]
+name = "qwen2.5:3b"
+base_url = "http://172.17.0.1:11434"
+num_ctx = 8192
+num_predict = 512
+temperature = 0.7
+
+[model_online]
+name = "qwen2.5:3b"
+base_url = "http://172.17.0.1:11434"
+num_ctx = 8192
+num_predict = 512
+temperature = 0.7
+
+[TraceAgent]
+url = "http://172.17.0.1:6832"

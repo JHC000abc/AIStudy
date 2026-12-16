@@ -9,19 +9,20 @@
 """
 from pydantic import BaseModel, Field
 from typing import Optional, Dict, List, Any
-from traceagent import TraceAgent
 from langchain_core.utils.uuid import uuid7
+from configs import model_config
+
 
 
 class ModelConfig(BaseModel):
     """
 
     """
-    model: str = Field(default="qwen2.5:3b", description="模型名")
-    base_url: str = Field(default="http://172.17.0.1:11434", description="模型url")
-    num_ctx: int = Field(default=8192, description="拉大上下文")
-    num_predict: int = Field(default=512, description="限制输出长度，防止异常")
-    temperature: float = Field(default=0.7, description="温度")
+    model: str = Field(default=model_config["name"], description="模型名")
+    base_url: str = Field(default=model_config["base_url"], description="模型url")
+    num_ctx: int = Field(default=model_config["num_ctx"], description="拉大上下文")
+    num_predict: int = Field(default=model_config["num_predict"], description="限制输出长度，防止异常")
+    temperature: float = Field(default=model_config["temperature"], description="温度")
 
 
 class ConfigurableThreadID(BaseModel):
